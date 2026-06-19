@@ -1,0 +1,28 @@
+# Deploy on Render: https://render.com
+# New > Blueprint > connect GitHub repo > apply this file
+services:
+  - type: web
+    name: energy-forecast-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+
+  - type: web
+    name: energy-forecast-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run streamlit_app/app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true --browser.gatherUsageStats=false
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: API_BASE_URL
+        fromService:
+          type: web
+          name: energy-forecast-api
+          envVarKey: RENDER_EXTERNAL_URL

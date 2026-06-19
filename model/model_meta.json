@@ -1,0 +1,21 @@
+{
+  "mae": 326.26,
+  "trained_at": "2026-06-15T04:46:39.768263+00:00",
+  "train_rows": 116312,
+  "test_rows": 29079,
+  "weather_source": "open-meteo-archive",
+  "features": [
+    "hour",
+    "dayofweek",
+    "prev_demand",
+    "is_weekend",
+    "temperature"
+  ],
+  "feature_importance": {
+    "hour": 3087.0,
+    "dayofweek": 994.0,
+    "prev_demand": 2764.0,
+    "is_weekend": 0.0,
+    "temperature": 2155.0
+  }
+}
